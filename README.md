@@ -83,3 +83,27 @@ Refer to the VS Code or Visual Studio documentation for more information on conf
 
 - [Use MCP servers in VS Code (Preview)](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
 - [Use MCP servers in Visual Studio (Preview)](https://learn.microsoft.com/visualstudio/ide/mcp-servers)
+
+# Sample MCP Server (LIFX)
+
+This sample MCP server exposes a minimal set of LIFX-compatible endpoints via MCP tools.
+
+- Set the environment variable `LIFX_TOKEN` to your LIFX API token (from https://cloud.lifx.com/settings).
+
+Example (zsh):
+
+```zsh
+export LIFX_TOKEN=your_token_here
+dotnet run --project SampleMcpServer.csproj
+```
+
+Implemented MCP tools:
+
+- ListLights(selector = "all") -> proxies to GET https://api.lifx.com/v1/lights/{selector}
+- GetLight(selector) -> same as ListLights
+- SetPower(selector, request) -> proxies to PUT https://api.lifx.com/v1/lights/{selector}/state with { power }
+- SetState(selector, request) -> proxies to PUT https://api.lifx.com/v1/lights/{selector}/state with color/brightness/duration/fast
+
+Notes:
+- This project expects `LIFX_TOKEN` in the environment and uses the Authorization: Bearer header.
+- Only a minimal subset of endpoints is implemented for now. See https://api.developer.lifx.com/ for full API reference.

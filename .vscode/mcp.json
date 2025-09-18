@@ -1,0 +1,12 @@
+{
+	"servers": {
+		"lifx-mcp": {
+			"type": "stdio",
+			"command": "dotnet",
+			"args": [
+				"run"
+			]
+		}
+	},
+	"inputs": []
+}
